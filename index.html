@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>L'Arche — Co-op 1 à 4 joueurs</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game"></canvas>
+
+      <div id="hud">
+        <div id="day-banner">
+          <div class="day-title">Jour 1 <span class="day-subtitle">— Le Grand Départ</span></div>
+          <div class="day-timer"><span id="timer">06:00</span></div>
+        </div>
+
+        <div id="stats-bar">
+          <div class="stat">
+            <div class="stat-label">⛵ Bateau</div>
+            <div class="bar"><div id="bar-ship" class="bar-fill ship"></div></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">🧭 Cap</div>
+            <div class="bar"><div id="bar-course" class="bar-fill course"></div></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">😊 Humeur</div>
+            <div class="bar"><div id="bar-mood" class="bar-fill mood"></div></div>
+          </div>
+        </div>
+
+        <div id="players-panel"></div>
+
+        <div id="toast"></div>
+      </div>
+
+      <div id="start-screen" class="screen">
+        <div class="screen-card">
+          <h1>🛟 L'ARCHE</h1>
+          <p class="tagline">Un jour en mer. Quatre gardiens. Vingt animaux farceurs.</p>
+
+          <div class="rules">
+            <h3>🎯 Objectif</h3>
+            <p>Garder les animaux <b>nourris, soignés, calmes</b>, et le bateau <b>en bon état</b> jusqu'à la Terre Promise (6 min).</p>
+
+            <h3>👥 Rôles (1 à 4 joueurs)</h3>
+            <div class="roles">
+              <div class="role c1"><b>🧭 Capitaine</b><span>Barre du bateau. Reste sur le cap, évite les icebergs.</span><kbd>Z Q S D</kbd></div>
+              <div class="role c2"><b>🩺 Vétérinaire</b><span>Soigne les animaux agités et blessés.</span><kbd>↑ ← ↓ →</kbd></div>
+              <div class="role c3"><b>🍲 Cuisinier</b><span>Prépare des rations et nourrit les animaux.</span><kbd>I J K L</kbd></div>
+              <div class="role c4"><b>🔧 Matelot</b><span>Colmate les fuites, nettoie les dégâts.</span><kbd>Pav. 8 4 5 6</kbd></div>
+            </div>
+
+            <h3>🕹️ Commandes</h3>
+            <p>Chaque joueur : <b>déplacement</b> + touche d'<b>action</b> pour interagir avec un animal, une station ou une fuite.</p>
+            <ul class="controls-list">
+              <li>Joueur 1 — déplacement <kbd>Z Q S D</kbd> · action <kbd>Espace</kbd></li>
+              <li>Joueur 2 — déplacement <kbd>↑ ← ↓ →</kbd> · action <kbd>Entrée</kbd></li>
+              <li>Joueur 3 — déplacement <kbd>I J K L</kbd> · action <kbd>O</kbd></li>
+              <li>Joueur 4 — déplacement <kbd>Pav. 8 4 5 6</kbd> · action <kbd>Pav. 0</kbd></li>
+            </ul>
+
+            <p class="small">Solo ? Pas de souci — tu joues le Capitaine et les autres t'appellent à l'aide (tu peux prendre leur place en t'approchant de leur station et en pressant ton action).</p>
+          </div>
+
+          <div class="player-select">
+            <span class="ps-label">Nombre de joueurs humains :</span>
+            <div class="ps-buttons">
+              <button data-players="1">1</button>
+              <button data-players="2">2</button>
+              <button data-players="3">3</button>
+              <button data-players="4" class="selected">4</button>
+            </div>
+          </div>
+
+          <button id="start-btn" class="start-btn">🚢 Larguez les amarres</button>
+        </div>
+      </div>
+
+      <div id="end-screen" class="screen hidden">
+        <div class="screen-card">
+          <h1 id="end-title">🌅 Terre en vue !</h1>
+          <p id="end-message"></p>
+          <div id="end-stats"></div>
+          <button id="restart-btn" class="start-btn">↻ Rejouer</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
